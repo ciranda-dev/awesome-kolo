@@ -10,7 +10,7 @@ Kolo is a peer-to-peer stack in Go. A person is an Ed25519 key, two peers talk o
 
 Every library is small, has its own repository, and does one thing. You can take one, or stack several.
 
-> Kolo is beta. Every library is version 0.1.0 and the API can change before 1.0.0.
+> Kolo is beta. Every library is a 0.x pre-release, and its API can change before 1.0.0. kolo-gossip and kolo-mls are experimental.
 
 ## Contents
 
@@ -25,7 +25,7 @@ Every library is small, has its own repository, and does one thing. You can take
 
 ## Examples
 
-Four desktop examples built only with the libraries below. They show what the stack does together; they are demonstrations, not products.
+Five desktop examples built only with the libraries below. They show what the stack does together; they are demonstrations, not products.
 
 | Example | What it does | Built on |
 |---|---|---|
@@ -33,8 +33,9 @@ Four desktop examples built only with the libraries below. They show what the st
 | [Kolo Share](https://github.com/ciranda-dev/kolo-share-wails3-example) | Send a file or a folder to one person with a code that works once, large items (the default limit is 1 TiB), resume after a lost connection | `kolo-blobs`, `kolo-files`, `kolo-sync`, `kolo-swarm` |
 | [Kolo Meet](https://github.com/ciranda-dev/kolo-meet-wails3-example) | Calls with audio and video, quality that moves between 360p, 720p and 1080p, reconnection after a lost connection | `kolo-moq`, `kolo-media`, `kolo-audio`, `kolo-video` |
 | [Kolo Board](https://github.com/ciranda-dev/kolo-board-wails3-example) | A shared board of columns and cards that several people edit, offline included | `kolo-braid`, `kolo-invite`, `kolo-swarm` |
+| [Kolo Group](https://github.com/ciranda-dev/kolo-group-wails3-example) | Group chat rooms encrypted end to end, live over gossip, kept on pins for the people who are offline (experimental) | `kolo-mls`, `kolo-gossip`, `kolo-braid`, `kolo-pin` |
 
-All four use Wails 3 for the window and React for the screens, and none of them needs an account. They find each other through public entry nodes (run by Ciranda, optional: you can run your own) and then connect directly, so your data does not pass through those nodes.
+All five use Wails 3 for the window and React for the screens, and none of them needs an account. They find each other through public entry nodes (run by Ciranda, optional: you can run your own) and then connect directly, so your data does not pass through those nodes.
 
 ## Libraries
 
@@ -73,6 +74,13 @@ All four use Wails 3 for the window and React for the screens, and none of them 
 | [kolo-pin](https://github.com/ciranda-dev/kolo-pin) | A peer that stores encrypted data for others without being able to read it |
 | [kolo-braid](https://github.com/ciranda-dev/kolo-braid) | The signed strands of several members merged into one deterministic order |
 
+### Groups
+
+| Library | What it is |
+|---|---|
+| [kolo-gossip](https://github.com/ciranda-dev/kolo-gossip) | Signed messages spread to every member of a topic, hop by hop, without a relay (experimental) |
+| [kolo-mls](https://github.com/ciranda-dev/kolo-mls) | Group end-to-end encryption by the MLS standard, RFC 9420 (experimental) |
+
 ### Files
 
 | Library | What it is |
@@ -98,11 +106,12 @@ identity     kolo-id   kolo-codec
 connection   kolo-transport   kolo-secure
 discovery    kolo-dht   kolo-relay   kolo-swarm   kolo-node   kolo-invite
 data         kolo-log   kolo-store   kolo-kv   kolo-sync   kolo-pin   kolo-braid
+groups       kolo-gossip   kolo-mls
 files        kolo-blobs   kolo-files
 media        kolo-moq   kolo-media   kolo-audio   kolo-video
 ```
 
-You do not need all of it. A chat needs identity, a connection, discovery and a braid. A file transfer needs the data layer and the files layer. A call needs the connection and the media layer.
+You do not need all of it. A chat needs identity, a connection, discovery and a braid; an encrypted group chat adds the groups layer. A file transfer needs the data layer and the files layer. A call needs the connection and the media layer.
 
 ## Starters
 
