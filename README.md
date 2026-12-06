@@ -18,6 +18,7 @@ Every library is small, has its own repository, and does one thing. You can take
 - [Libraries](#libraries)
 - [How the libraries fit together](#how-the-libraries-fit-together)
 - [Starters](#starters)
+- [Blog](#blog)
 - [Community](#community)
 - [Contributing](#contributing)
 - [License](#license)
@@ -113,6 +114,15 @@ Small projects to begin from, with a written guide for each step.
 | [Meet starter](https://github.com/ciranda-dev/kolo-meet-wails3-starter) | A video call, step by step |
 | [Shared document](https://github.com/ciranda-dev/kolo-braid-starter) | Two terminals editing one document |
 | [Share files](https://github.com/ciranda-dev/kolo-share-example) | Send a file or a folder from the command line |
+
+## Blog
+
+Posts about each new library and release, in English, Spanish and Brazilian Portuguese, on the [Kolo blog](https://kolo.ciranda.dev/blog/).
+
+| Post | Date |
+|---|---|
+| [kolo-gossip and kolo-mls v0.1.0](https://kolo.ciranda.dev/blog/kolo-gossip-mls-0-1-0/) | 2026-11-24 |
+| [Kolo 0.1.0 beta is out](https://kolo.ciranda.dev/blog/kolo-0-1-0-beta/) | 2026-11-20 |
 
 ## Community
 
