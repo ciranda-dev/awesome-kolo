@@ -52,6 +52,7 @@ All five use Wails 3 for the window and React for the screens, and none of them 
 |---|---|
 | [kolo-transport](https://github.com/ciranda-dev/kolo-transport) | One connection between two peers, with multiplexed streams over QUIC, and connection statistics |
 | [kolo-secure](https://github.com/ciranda-dev/kolo-secure) | An encrypted channel bound to the peers' identities |
+| [kolo-http](https://github.com/ciranda-dev/kolo-http) | HTTP between peers over their streams, and a public gateway that gives each peer its own HTTPS origin |
 
 ### Finding peers
 
@@ -103,7 +104,6 @@ All five use Wails 3 for the window and React for the screens, and none of them 
 |---|---|
 | [kolo-ipc](https://github.com/ciranda-dev/kolo-ipc) | A local transport to control a Kolo node from another program: a private socket or named pipe, or standard input and output |
 | [kolo-rpc](https://github.com/ciranda-dev/kolo-rpc) | A Kolo node driven from any language: a protobuf schema of its calls, served with Connect over kolo-ipc |
-| [kolo-http](https://github.com/ciranda-dev/kolo-http) | HTTP between peers over their streams, and a public gateway that gives each peer its own HTTPS origin |
 
 ## How the libraries fit together
 
@@ -111,13 +111,13 @@ Each library depends only on the ones above it.
 
 ```text
 identity     kolo-id   kolo-codec
-connection   kolo-transport   kolo-secure
+connection   kolo-transport   kolo-secure   kolo-http
 discovery    kolo-dht   kolo-relay   kolo-swarm   kolo-node   kolo-invite
 data         kolo-log   kolo-store   kolo-kv   kolo-sync   kolo-pin   kolo-braid
 groups       kolo-gossip   kolo-mls
 files        kolo-blobs   kolo-files
 media        kolo-moq   kolo-media   kolo-audio   kolo-video
-bridges      kolo-ipc   kolo-rpc   kolo-http
+bridges      kolo-ipc   kolo-rpc
 ```
 
 You do not need all of it. A chat needs identity, a connection, discovery and a braid; an encrypted group chat adds the groups layer. A file transfer needs the data layer and the files layer. A call needs the connection and the media layer.
