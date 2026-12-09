@@ -104,6 +104,7 @@ All five use Wails 3 for the window and React for the screens, and none of them 
 |---|---|
 | [kolo-ipc](https://github.com/ciranda-dev/kolo-ipc) | A local transport to control a Kolo node from another program: a private socket or named pipe, or standard input and output |
 | [kolo-rpc](https://github.com/ciranda-dev/kolo-rpc) | A Kolo node driven from any language: a protobuf schema of its calls, served with Connect over kolo-ipc |
+| [kolo-ffi](https://github.com/ciranda-dev/kolo-ffi) | Kolo as a C library, and the JavaScript package `@ciranda/kolo` on top of it |
 
 ## How the libraries fit together
 
@@ -117,7 +118,7 @@ data         kolo-log   kolo-store   kolo-kv   kolo-sync   kolo-pin   kolo-braid
 groups       kolo-gossip   kolo-mls
 files        kolo-blobs   kolo-files
 media        kolo-moq   kolo-media   kolo-audio   kolo-video
-bridges      kolo-ipc   kolo-rpc
+bridges      kolo-ipc   kolo-rpc   kolo-ffi
 ```
 
 You do not need all of it. A chat needs identity, a connection, discovery and a braid; an encrypted group chat adds the groups layer. A file transfer needs the data layer and the files layer. A call needs the connection and the media layer.
@@ -139,6 +140,9 @@ Posts about each new library and release, in English, Spanish and Brazilian Port
 
 | Post | Date |
 |---|---|
+| [kolo-ipc and kolo-rpc v0.1.0](https://kolo.ciranda.dev/blog/kolo-ipc-rpc-0-1-0/) | 2026-12-08 |
+| [kolo-http v0.1.0](https://kolo.ciranda.dev/blog/kolo-http-0-1-0/) | 2026-12-08 |
+| [Kolo 0.1.1, limits that follow your memory](https://kolo.ciranda.dev/blog/kolo-0-1-1/) | 2026-12-06 |
 | [kolo-gossip and kolo-mls v0.1.0](https://kolo.ciranda.dev/blog/kolo-gossip-mls-0-1-0/) | 2026-11-24 |
 | [Kolo 0.1.0 beta is out](https://kolo.ciranda.dev/blog/kolo-0-1-0-beta/) | 2026-11-20 |
 
