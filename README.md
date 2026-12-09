@@ -104,7 +104,7 @@ All five use Wails 3 for the window and React for the screens, and none of them 
 |---|---|
 | [kolo-ipc](https://github.com/ciranda-dev/kolo-ipc) | A local transport to control a Kolo node from another program: a private socket or named pipe, or standard input and output |
 | [kolo-rpc](https://github.com/ciranda-dev/kolo-rpc) | A Kolo node driven from any language: a protobuf schema of its calls, served with Connect over kolo-ipc |
-| [kolo-ffi](https://github.com/ciranda-dev/kolo-ffi) | Kolo as a C library, and the JavaScript package `@ciranda/kolo` on top of it |
+| [kolo-ffi](https://github.com/ciranda-dev/kolo-ffi) | Kolo as a C library, and the JavaScript package [`@ciranda/kolo`](https://www.npmjs.com/package/@ciranda/kolo) on top of it, on npm |
 
 ## How the libraries fit together
 
@@ -140,6 +140,7 @@ Posts about each new library and release, in English, Spanish and Brazilian Port
 
 | Post | Date |
 |---|---|
+| [Kolo for JavaScript](https://kolo.ciranda.dev/blog/kolo-javascript-0-1-0/) | 2026-12-09 |
 | [kolo-ipc and kolo-rpc v0.1.0](https://kolo.ciranda.dev/blog/kolo-ipc-rpc-0-1-0/) | 2026-12-08 |
 | [kolo-http v0.1.0](https://kolo.ciranda.dev/blog/kolo-http-0-1-0/) | 2026-12-08 |
 | [Kolo 0.1.1, limits that follow your memory](https://kolo.ciranda.dev/blog/kolo-0-1-1/) | 2026-12-06 |
